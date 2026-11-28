@@ -863,11 +863,6 @@ body.light .focus-coach-card{background:linear-gradient(120deg,#f1edff,#f3f7ff);
 }
 .atomic-scene .atom-orbit.orbit-two .electron{--electron-period:8.1s}
 .atomic-scene .atom-orbit.orbit-three .electron{--electron-period:6.2s}
-.atomic-scene .atom-nucleus,
-.atomic-scene .atom-aura,
-.atomic-scene .atom-energy-rings{
-  animation:none!important;
-  transform:none;
-}
-.atomic-scene .atom-nucleus{transform:translateZ(12px)}
+/* Preserve the existing 3D nucleus, aura and energy-ring geometry. */
+.atomic-scene .atom-nucleus{animation:none!important;transform:translateZ(12px)}
 
