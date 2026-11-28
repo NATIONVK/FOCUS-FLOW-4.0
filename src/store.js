@@ -34,7 +34,7 @@ export class Store {
       this.lastSavedSnapshot=JSON.stringify(clean);
       return clean;
     }catch(error){
-      this.storageAvailable=storageReadable;this.storageError=storageReadable?'Saved data was invalid; a recovery copy was attempted':(error?.message||'Storage unavailable');
+      this.storageAvailable=false;this.storageError=storageReadable?'Saved data was invalid; a recovery copy was attempted':(error?.message||'Storage unavailable');
       if(typeof raw==='string'&&raw.length){
         try{
           const storage=globalThis.localStorage;
@@ -73,7 +73,7 @@ export class Store {
   deleteSubject(id){if(!this.data.subjects.some(s=>s.id===id))return;this.data.subjects=this.data.subjects.filter(s=>s.id!==id);this.data.plans=(this.data.plans||[]).filter(p=>p.subjectId!==id);this.save();}
   addTask(title,priority='medium',dueDate=''){title=text(title,300);if(!title)throw new Error('Task title is required');if(!['low','medium','high'].includes(priority))throw new Error('Invalid task priority');if(dueDate&&!/^\d{4}-\d{2}-\d{2}$/.test(dueDate))throw new Error('Invalid due date');this.data.tasks.push({id:makeId(),title,done:false,priority,dueDate,subtasks:[]});this.save();}
   addPlan(weekday,subjectId,minutes=60){weekday=Number(weekday);minutes=Number(minutes);if(!Number.isInteger(weekday)||weekday<0||weekday>6)throw new Error('Choose a valid weekday');if(!this.data.subjects.some(s=>s.id===subjectId))throw new Error('Choose a valid subject');if(!Number.isFinite(minutes)||minutes<5||minutes>1440)throw new Error('Study time must be 5 to 1440 minutes');const plan={id:makeId(),weekday,subjectId,minutes:Math.round(minutes)};this.data.plans.push(plan);this.save();return plan;}
-  updatePlan(id,patch={}){const p=this.data.plans.find(x=>x.id===id);if(!p)throw new Error('Plan not found');if(patch.weekday!==undefined){const n=Number(patch.weekday);if(!Number.isInteger(n)||n<0||n>6)throw new Error('Choose a valid weekday');p.weekday=n;}if(patch.subjectId!==undefined){if(!this.data.subjects.some(s=>s.id===patch.subjectId))throw new Error('Choose a valid subject');p.subjectId=patch.subjectId;}if(patch.minutes!==undefined){const n=Number(patch.minutes);if(!Number.isFinite(n)||n<5||n>1440)throw new Error('Study time must be 5 to 1440 minutes');p.minutes=Math.round(n);}this.save();}
+  updatePlan(id,patch={}){const p=this.data.plans.find(x=>x.id===id);if(!p)throw new Error('Plan not found');const next={};if(patch.weekday!==undefined){const n=Number(patch.weekday);if(!Number.isInteger(n)||n<0||n>6)throw new Error('Choose a valid weekday');next.weekday=n;}if(patch.subjectId!==undefined){if(!this.data.subjects.some(s=>s.id===patch.subjectId))throw new Error('Choose a valid subject');next.subjectId=patch.subjectId;}if(patch.minutes!==undefined){const n=Number(patch.minutes);if(!Number.isFinite(n)||n<5||n>1440)throw new Error('Study time must be 5 to 1440 minutes');next.minutes=Math.round(n);}Object.assign(p,next);this.save();}
   deletePlan(id){this.data.plans=this.data.plans.filter(p=>p.id!==id);this.save();}
   updateTask(id,patch={}){const t=this.data.tasks.find(x=>x.id===id);if(!t)throw new Error('Task not found');if(patch.title!==undefined){const title=text(patch.title,300);if(!title)throw new Error('Task title is required');t.title=title;}if(patch.priority!==undefined){if(!['low','medium','high'].includes(patch.priority))throw new Error('Invalid task priority');t.priority=patch.priority;}if(patch.dueDate!==undefined){if(patch.dueDate&&!/^\d{4}-\d{2}-\d{2}$/.test(patch.dueDate))throw new Error('Invalid due date');t.dueDate=patch.dueDate;}this.save();}
   toggleTask(id,done){const t=this.data.tasks.find(x=>x.id===id);if(!t)return;t.done=!!done;if(t.done)t.subtasks=(t.subtasks||[]).map(x=>({...x,done:true}));else if((t.subtasks||[]).length)t.subtasks=t.subtasks.map(x=>({...x,done:false}));this.save();}
@@ -82,7 +82,7 @@ export class Store {
   deleteSubtask(taskId,subtaskId){const t=this.data.tasks.find(x=>x.id===taskId);if(!t)return;const wasDone=t.done;t.subtasks=(t.subtasks||[]).filter(x=>x.id!==subtaskId);t.done=t.subtasks.length>0?t.subtasks.every(x=>x.done):wasDone;this.save();}
   deleteTask(id){this.data.tasks=this.data.tasks.filter(x=>x.id!==id);this.save();}
   addNote(title,body=''){title=text(title,160);if(!title)throw new Error('Note title is required');this.data.notes.push({id:makeId(),title,body:String(body).slice(0,20000),updatedAt:Date.now()});this.save();}
-  editNote(id,title,body){const n=this.data.notes.find(x=>x.id===id);if(!n)throw new Error('Note not found');n.title=text(title,160);if(!n.title)throw new Error('Note title is required');n.body=String(body).slice(0,20000);n.updatedAt=Date.now();this.save();}
+  editNote(id,title,body){const n=this.data.notes.find(x=>x.id===id);if(!n)throw new Error('Note not found');const nextTitle=text(title,160);if(!nextTitle)throw new Error('Note title is required');const nextBody=String(body).slice(0,20000);Object.assign(n,{title:nextTitle,body:nextBody,updatedAt:Date.now()});this.save();}
   deleteNote(id){this.data.notes=this.data.notes.filter(x=>x.id!==id);this.save();}
   deleteSession(id){this.data.sessions=this.data.sessions.filter(x=>x.id!==id);this.save();}
   subjectName(id){return this.data.subjects.find(s=>s.id===id)?.name||'Deleted subject';}
