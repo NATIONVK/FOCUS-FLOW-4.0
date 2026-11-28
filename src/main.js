@@ -1,4 +1,4 @@
-import packageInfo from '../package.json';
+import packageInfo from '../package.json' with { type: 'json' };
 import './styles.css';
 import { Store } from './store.js';
 import { FocusTimer } from './timer.js';
