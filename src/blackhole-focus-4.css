@@ -165,17 +165,15 @@
   box-sizing:border-box;
 }
 
-/* Black Hole stability: retain orbit and expanding waves, remove flicker/pulsing. */
-#blackholeScene .bh-lensing::after,
-#blackholeScene .bh-disk-outer::after,
-#blackholeScene .bh-corona,
-#blackholeScene .bh-light-beams i,
-#blackholeScene .bh-particle{
-  animation:none!important;
-}
-#blackholeScene .bh-lensing::after{opacity:.42}
-#blackholeScene .bh-disk-outer::after{opacity:.3}
-#blackholeScene .bh-corona{opacity:.92}
-#blackholeScene .bh-light-beams i{opacity:.28}
-#blackholeScene .bh-particle{opacity:.72}
+/* Black Hole stability: keep motion alive, but slow high-contrast pulses to reduce flicker. */
+#blackholeScene .bh-lensing::after{animation:bh4-lens-breathe 12s ease-in-out infinite!important;opacity:.48}
+#blackholeScene .bh-disk-outer::after{animation:bh4-disk-pulse 12s ease-in-out infinite!important;opacity:.42}
+#blackholeScene .bh-corona{animation:bh4-corona-breathe 10s ease-in-out infinite!important;opacity:.92}
+#blackholeScene .bh-light-beams i{animation:bh4-beam-shimmer 9s ease-in-out infinite alternate!important;opacity:.34}
+#blackholeScene .bh-particle{animation:bh4-particle-glint 8s ease-in-out infinite alternate!important;opacity:.76}
 #blackholeScene .bh3-orbiter{animation-duration:18s!important}
+@media(prefers-reduced-motion:reduce){
+  #blackholeScene .bh-lensing::after,#blackholeScene .bh-disk-outer::after,
+  #blackholeScene .bh-corona,#blackholeScene .bh-light-beams i,
+  #blackholeScene .bh-particle{animation:none!important}
+}
