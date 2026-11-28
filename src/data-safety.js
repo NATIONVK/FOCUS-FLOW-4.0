@@ -1,4 +1,4 @@
-import packageInfo from '../package.json';
+import packageInfo from '../package.json' with { type: 'json' };
 const FORMAT='focus-flow-backup';
 const SCHEMA_VERSION=1;
 const fnv1a=value=>{let hash=0x811c9dc5;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,0x01000193)}return(hash>>>0).toString(16).padStart(8,'0')};
