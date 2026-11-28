@@ -1,9 +1,11 @@
-# FOCUS FLOW 5.3
+# FOCUS FLOW 5.4
 
 Your personal study OS. Focus deeper. Learn smarter. Grow daily.
 
-## Latest update · 5.3.0
-- Removed the document/PDF workspace, navigation, UI, storage, native picker/export bridge, dedicated tests and third-party libraries.
+## Latest update · 5.4.0
+- Stability update: atomic Store edits, calendar-week forecasts, smoother Black Hole effects, fixed Atomic geometry and canonical release version.
+- Added a versioned offline service worker for the web app.
+- The document/PDF workspace remains removed; no PDF workspace features are restored.
 - Kept study-data backup and restore independent for subjects, sessions, tasks, plans, notes and settings.
 - Removed unused Android media-library permissions and native gallery registration.
 - Preserved the focus timer, Black Hole and other timer themes, dashboard, analytics, tasks, planner, notes, history and offline-first app shell.
