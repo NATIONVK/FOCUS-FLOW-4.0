@@ -1,0 +1,14 @@
+.theme-preview-heartparticle{background:#000;box-shadow:inset 0 0 18px #0755aa55}
+.theme-preview-heartparticle:before{content:'';position:absolute;width:24px;height:24px;background:#258fff;clip-path:polygon(50% 92%,8% 48%,8% 25%,18% 8%,37% 8%,50% 24%,63% 8%,82% 8%,92% 25%,92% 48%);filter:drop-shadow(0 0 7px #258fff);animation:heartParticlePreviewPulse 1.1s ease-in-out infinite}
+@keyframes heartParticlePreviewPulse{50%{transform:scale(1.13);filter:drop-shadow(0 0 11px #258fff)}}
+.heart-particle-focus-screen{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000!important;color:#e8f5ff;isolation:isolate;--heart-particle-color:#258fff}
+.heart-particle-focus-screen .heart-particle-scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#000;contain:layout paint size}
+.heart-particle-focus-screen #heartParticleCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:#000}
+.heart-particle-focus-screen .heart-particle-clock{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;pointer-events:auto}
+.heart-particle-focus-screen .heart-particle-clock:before,.heart-particle-focus-screen .heart-particle-clock:after{display:none!important;content:none!important}
+.heart-particle-focus-screen .heart-particle-clock strong{font:600 clamp(19px,5.2vw,30px) 'DM Mono',monospace;letter-spacing:.045em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 8px var(--heart-particle-color),0 0 20px var(--heart-particle-color),0 0 34px var(--heart-particle-color)}
+.heart-particle-focus-screen .heart-particle-clock.paused strong{color:var(--heart-particle-color)}
+.heart-particle-focus-screen .exit-focus{z-index:30;border-color:color-mix(in srgb,var(--heart-particle-color) 55%,transparent);background:rgba(0,12,28,.82);color:#e8f5ff}
+.heart-particle-focus-screen .focus-session-controls{z-index:30}
+.heart-particle-focus-screen .finish-session-btn{border-color:color-mix(in srgb,var(--heart-particle-color) 55%,transparent);background:rgba(0,15,34,.88);color:var(--heart-particle-color)}
+@media(prefers-reduced-motion:reduce){.theme-preview-heartparticle:before{animation:none}}

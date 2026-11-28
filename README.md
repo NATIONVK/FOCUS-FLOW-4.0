@@ -10,7 +10,7 @@ Your personal study OS. Focus deeper. Learn smarter. Grow daily.
 
 ## Core features
 - Focus timer with persistent Android notification support.
-- Black Hole, Atomic System, Spiral Galaxy, Binary Star and Blue Particle Heart environments.
+- Black Hole, Atomic System, Spiral Galaxy, Binary Star, Blue Particle Heart and Heart Particle environments.
 - Customizable dashboard, progress summaries and productivity insights.
 - Subjects, tasks with subtasks, weekly study planner and notes.
 - Study history, statistics and verified JSON backup/restore.
@@ -24,7 +24,7 @@ npm run build
 ```
 
 ## Android APK
-Push to `main` or manually run **Build Android APK** in GitHub Actions. The workflow runs tests, builds the web app, synchronizes Capacitor and creates a debug APK artifact.
+[Open the Android APK workflow and download the latest complete app APK](https://github.com/NATIONVK/FOCUS-FLOW-4.0/actions/workflows/build-android.yml). Open the latest successful run, then download the `focus-flow-debug-apk` artifact. The workflow runs tests, builds the complete web app, synchronizes Capacitor and packages the Android app into one debug APK. The Heart Particle theme is included in this same APK alongside the existing themes.
 
 ## Project structure
 - `src/main.js` — app navigation, screens and interactions.
