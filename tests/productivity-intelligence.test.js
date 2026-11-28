@@ -14,13 +14,14 @@ test('weekly forecast uses the current calendar week and comparable prior weekda
  const now=new Date(2026,10,19,12); // Thursday
  const records=[
   session('2026-11-13T09:00:00',7200), // Previous Friday: outside this calendar week
+  session('2026-11-12T09:00:00',3600), // Previous Thursday, same weekday range
   session('2026-11-15T09:00:00',3600), // Previous Sunday
   session('2026-11-16T09:00:00',1800), // Current Monday
   session('2026-11-19T09:00:00',1800)  // Current Thursday
  ];
  const r=ProductivityIntelligence.analyze(records,{now});
  assert.equal(r.summary.weekSeconds,3600);
- assert.equal(r.summary.previous7Seconds,10800);
+ assert.equal(r.summary.previous7Seconds,14400);
  assert.equal(r.summary.previousWeekToDateSeconds,3600);
  assert.equal(r.predictions.weeklySeconds,6300);
 });
